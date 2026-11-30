@@ -13,13 +13,15 @@ import {
 } from '../portfolio';
 
 describe('Portfolio catalog integrity', () => {
-  it('contains all 8 expected portfolio projects with unique IDs', () => {
-    expect(PROJECTS).toHaveLength(8);
+  it('contains all 10 expected portfolio projects with unique IDs', () => {
+    expect(PROJECTS).toHaveLength(10);
     const ids = PROJECTS.map((project) => project.id);
     expect(new Set(ids).size).toBe(PROJECTS.length);
     expect(ids).toEqual([
       'modelscope-intel',
       'signal-intelligence',
+      'evalgate-studio',
+      'launchradar-intel',
       'docintel-rag',
       'au-tech-market-intel',
       'flowforge-ai-studio',
@@ -45,7 +47,7 @@ describe('Portfolio catalog integrity', () => {
 
   it('validates all repository and demo URLs use HTTPS and belong to ateoim or Netlify demos', () => {
     const githubRepoPattern = /^https:\/\/github\.com\/ateoim\/[A-Za-z0-9._-]+$/;
-    const demoUrlPattern = /^https:\/\/(ateoim\.github\.io\/[A-Za-z0-9._-]+\/?|tom-(signal|modelscope)-demo\.netlify\.app\/?)$/;
+    const demoUrlPattern = /^https:\/\/(ateoim\.github\.io\/[A-Za-z0-9._-]+\/?|tom-(signal|modelscope|evalgate|launchradar)-demo\.netlify\.app\/?)$/;
 
     expect(PROFILE.githubUrl).toBe('https://github.com/ateoim');
 
@@ -61,13 +63,15 @@ describe('Portfolio catalog integrity', () => {
     }
   });
 
-  it('includes live demo URLs for the seven deployed projects and omits it for Autogate', () => {
+  it('includes live demo URLs for the nine deployed projects and omits it for Autogate', () => {
     const autogate = getProjectById(PROJECTS, 'autogate');
     expect(autogate?.demoUrl).toBeUndefined();
 
     const deployedIds = [
-      'signal-intelligence',
       'modelscope-intel',
+      'signal-intelligence',
+      'evalgate-studio',
+      'launchradar-intel',
       'docintel-rag',
       'au-tech-market-intel',
       'flowforge-ai-studio',
@@ -101,6 +105,7 @@ describe('Category filtering and lookup helpers', () => {
     expect(filtered.map((p) => p.id)).toEqual([
       'modelscope-intel',
       'signal-intelligence',
+      'evalgate-studio',
       'docintel-rag',
       'flowforge-ai-studio',
       'character-planner',
@@ -111,6 +116,7 @@ describe('Category filtering and lookup helpers', () => {
     const filtered = filterProjectsByCategory(PROJECTS, 'Data & BI');
     expect(filtered.map((p) => p.id)).toEqual([
       'modelscope-intel',
+      'launchradar-intel',
       'au-tech-market-intel',
       'meridian-bi-platform',
     ]);
@@ -120,6 +126,8 @@ describe('Category filtering and lookup helpers', () => {
     const filtered = filterProjectsByCategory(PROJECTS, 'Automation');
     expect(filtered.map((p) => p.id)).toEqual([
       'signal-intelligence',
+      'evalgate-studio',
+      'launchradar-intel',
       'flowforge-ai-studio',
     ]);
   });
@@ -129,6 +137,8 @@ describe('Category filtering and lookup helpers', () => {
     expect(filtered.map((p) => p.id)).toEqual([
       'modelscope-intel',
       'signal-intelligence',
+      'evalgate-studio',
+      'launchradar-intel',
       'docintel-rag',
       'meridian-bi-platform',
       'autogate',

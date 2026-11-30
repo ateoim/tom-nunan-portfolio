@@ -235,6 +235,106 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
+    id: 'evalgate-studio',
+    name: 'EvalGate',
+    tagline: 'Automated LLM Prompt & Model Regression CI Gate',
+    summary:
+      'Full-stack LLM evaluation platform comparing baseline vs candidate prompts and models across deterministic JSON schema, regex, citation, TF-IDF cosine, and cost/latency assertions with GitHub Actions CI gate export.',
+    categories: ['AI & RAG', 'Automation', 'Full-Stack'],
+    featured: true,
+    isPrivateRepo: true,
+    demoUrl: 'https://tom-evalgate-demo.netlify.app/',
+    screenshotUrl: './screenshots/evalgate.png',
+    demoTask:
+      'First demo task: Inspect why v1.1 DeepSeek triggers "CI GATE: FAIL" despite saving 83.8% cost, click a REGRESSED billing/security case, then run a new candidate eval or export the GitHub Actions YAML.',
+    keyTradeOff:
+      'Runs deterministic offline evaluators (JSON schema, regex, citation checks, L2 TF-IDF cosine) by default instead of mandatory LLM-as-a-judge calls, keeping CI checks fast, reproducible, and $0 to run while supporting optional BYOK live runs.',
+    verifiedByTests:
+      '17/17 Vitest unit & Express/SQLite integration tests (tests/evalgate.test.ts) verified JSON schema validation, Australian 11-digit ABN regex matching, citation/hallucination rules, TF-IDF cosine similarity, case-by-case regression classification, CI gate PASS/FAIL verdicts, and SQLite CRUD; live Netlify deployment verified HTTP 200, 0px desktop/mobile overflow, and test-case persistence surviving a server restart via Netlify Blobs.',
+    stack: ['TypeScript', 'React 19', 'Express', 'Node 24 SQLite', 'Recharts', 'Netlify Blobs', 'Vitest'],
+    highlightMetric: 'Deterministic LLM CI Gates · Cost vs Quality · 17/17 Tests',
+    problemStatement:
+      'Teams trimming prompts or migrating to cheaper models often discover broken JSON outputs or dropped compliance citations only after shipping to production. EvalGate turns prompt and model changes into an automated, inspectable regression gate.',
+    architectureOverview: [
+      {
+        layer: 'Deterministic Assertion Engine',
+        detail:
+          'Executes json_schema, regex_match, contains_all/not_contains, L2-normalized TF-IDF cosine similarity, and p95 latency/cost budgets without flaky external judge dependencies.',
+      },
+      {
+        layer: 'Regression Diff & CI Gate Solver',
+        detail:
+          'Compares candidate vs baseline runs case-by-case (improved, regressed, unchanged_pass, unchanged_fail) and evaluates configurable pass-rate, max-regression, and cost thresholds.',
+      },
+      {
+        layer: 'Persistent SQLite + Blobs & GitHub Action Export',
+        detail:
+          'Persists test suites, eval runs, and gate thresholds in Node 24 SQLite checkpointed to Netlify Blobs, and generates copy-ready .github/workflows/evalgate-ci.yml.',
+      },
+    ],
+    engineeringDecisions: [
+      'Seeded 3 realistic enterprise suites (Support Ticket JSON Triage, APRA Compliance RAG Grounding, AUD/GST Invoice Extraction) with pre-computed v1.0 vs v1.1 regression diffs for immediate inspection.',
+      'Designed assertions as composable typed rules so non-technical analysts can inspect exact failure reasons alongside engineers.',
+      'Bundled the Node 24 Express server cleanly for Netlify Server with Netlify Blobs SQLite snapshots.',
+    ],
+    verifiedCapabilities: [
+      'Side-by-side baseline vs candidate regression diff with cost-savings and p95 latency deltas',
+      'Live test-case creation, candidate eval execution, and persisted CI gate thresholds',
+      'Cost-vs-Quality matrix and copy-ready GitHub Actions CI workflow export',
+      '17 automated Vitest tests plus verified live restart persistence on Netlify Server',
+    ],
+  },
+  {
+    id: 'launchradar-intel',
+    name: 'LaunchRadar',
+    tagline: 'Commercial Technology Opportunity Intelligence & Unit Economics',
+    summary:
+      'Full-stack opportunity radar syncing live Hacker News Algolia and GitHub Search signals, scoring SaaS theses across four weighted criteria, modelling AUD break-even customer counts, and generating Markdown MVP specs.',
+    categories: ['Data & BI', 'Automation', 'Full-Stack'],
+    featured: true,
+    isPrivateRepo: true,
+    demoUrl: 'https://tom-launchradar-demo.netlify.app/',
+    screenshotUrl: './screenshots/launchradar.png',
+    demoTask:
+      'First demo task: Open "Live Signal Feed" to sync live Hacker News & GitHub items, promote a signal into the Opportunity Radar, then adjust AUD pricing sliders in "Unit Economics" to inspect A$1k–A$10k MRR break-even counts.',
+    keyTradeOff:
+      'Restricts live ingestion to zero-key public APIs (Hacker News Algolia and GitHub Search) with graceful offline fallback rather than brittle scraping of gated platforms, explicitly labelling live API signals versus calculated unit-economics estimates.',
+    verifiedByTests:
+      '18/18 Vitest unit & Express/SQLite integration tests (tests/launchradar.test.ts) verified 4-factor opportunity scoring weights, AUD/USD break-even & MRR math, Markdown MVP spec generation, live HN/GitHub normalization and offline fallback, and SQLite CRUD/stage-transition/promotion endpoints; live Netlify deployment verified HTTP 200, 0px desktop/mobile overflow, and opportunity persistence surviving a server restart.',
+    stack: ['TypeScript', 'React 19', 'Express', 'Node 24 SQLite', 'Recharts', 'HN & GitHub APIs', 'Vitest'],
+    highlightMetric: 'Live HN + GitHub Sync · AUD Break-Even · 18/18 Tests',
+    problemStatement:
+      'Technical founders often pick product ideas based on hype rather than verifiable developer demand, competitor pricing gaps, and realistic solo-founder unit economics. LaunchRadar connects live public signals directly to structured validation and break-even modelling.',
+    architectureOverview: [
+      {
+        layer: 'Zero-Key Public Signal Sync',
+        detail:
+          'Queries Hacker News Algolia and GitHub Public Search APIs with timeout guards and graceful offline fallback, tagging every record with explicit provenance.',
+      },
+      {
+        layer: 'Opportunity Scoring & AUD Unit Economics',
+        detail:
+          'Computes weighted scores (Demand 30%, Pricing Gap 25%, Solo Feasibility 25%, Distribution 20%) and exact paying customer counts for break-even and A$1k/A$5k/A$10k MRR.',
+      },
+      {
+        layer: 'Pipeline Persistence & MVP Spec Export',
+        detail:
+          'Tracks opportunities from Discovered to Launched in Node 24 SQLite backed by Netlify Blobs, and generates downloadable Markdown MVP briefs.',
+      },
+    ],
+    engineeringDecisions: [
+      'Used strict Zod schema validation on opportunity creation and stage transitions to guarantee clean relational persistence.',
+      'Built 1-click Signal-to-Opportunity promotion so live HN/GitHub discoveries flow directly into the tracked validation pipeline.',
+      'Separated live public API signals from calculated competitor price wedges and MRR estimates with clear UI labels.',
+    ],
+    verifiedCapabilities: [
+      'Live Hacker News Algolia and GitHub Search sync with 1-click signal promotion',
+      'Interactive pipeline stage tracking (Discovered → Validating → Building → Launched)',
+      'AUD unit-economics break-even charts and downloadable Markdown MVP specs',
+      '18 automated Vitest tests plus verified live restart persistence on Netlify Server',
+    ],
+  },
+  {
     id: 'docintel-rag',
     name: 'DocIntel',
     tagline: 'Hybrid BM25 + TF-IDF Cosine + RRF Document Intelligence Platform',
