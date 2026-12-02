@@ -88,9 +88,9 @@ export const FILTER_CATEGORIES: readonly FilterCategory[] = [
 
 export const PROFILE: ProfileInfo = {
   name: 'Tom Nunan',
-  headline: 'AI Systems, Data Analytics & Full-Stack Software Engineering',
+  headline: 'Technology Implementation & Automation',
   subheadline:
-    'Information Technology graduate (RMIT University, Melbourne) designing deterministic retrieval pipelines, visual workflow engines, SQL-backed BI tooling, and type-safe web applications.',
+    'I have delivered access automation projects for clients, built Power BI reporting at Lite n’ Easy, and tested business workflows in a software capstone. These projects show how I work with software, data and applied AI.',
   location: 'Melbourne, Australia',
   degree: 'Bachelor of Information Technology',
   institution: 'RMIT University',
@@ -105,7 +105,7 @@ export const PROFILE: ProfileInfo = {
     'Software Engineering',
   ],
   resumeSummary:
-    'Information Technology graduate from RMIT University (Melbourne) focused on bridging analytical problem framing with production-grade software delivery. Builds verifiable, client-and-server TypeScript systems spanning hybrid document retrieval, DAG workflow orchestration, in-browser SQL analytics, and schema-validated full-stack applications.',
+    'Melbourne-based technology professional with experience delivering access automation projects, building Power BI reporting and testing business software. Completed Bachelor of Information Technology coursework at RMIT in 2026. Independent projects include workflow automation, document retrieval and SQL analytics.',
   coreCompetencies: [
     {
       group: 'Languages & Runtime',
