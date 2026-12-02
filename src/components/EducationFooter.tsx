@@ -111,8 +111,8 @@ export function EducationFooter({ onOpenResume }: EducationFooterProps) {
                   className="mt-2 text-sm leading-relaxed"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  All case-study repositories, unit test suites, and CI workflows are public
-                  on GitHub.
+                  Explore live demos from the case studies. The GitHub links below are for
+                  projects with public source code.
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-2.5">
@@ -155,7 +155,7 @@ export function EducationFooter({ onOpenResume }: EducationFooterProps) {
                 style={{ borderColor: 'var(--border-hairline)' }}
               >
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-[11px]">
-                  {PROJECTS.map((project) => (
+                  {PROJECTS.filter((project) => project.repoUrl && !project.isPrivateRepo).map((project) => (
                     <a
                       key={project.id}
                       href={project.repoUrl}
