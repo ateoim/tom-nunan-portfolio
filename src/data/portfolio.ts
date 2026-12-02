@@ -483,7 +483,7 @@ export const PROJECTS: readonly Project[] = [
       {
         layer: 'Relational Schema & Seed Layer',
         detail:
-          'Initializes normalized SaaS tables (accounts, subscriptions, invoices, usage events) inside an in-browser SQLite WASM instance.',
+          'Initializes normalized SaaS tables (Initializes a 6-table relational star schema (customers, products, orders, order_items, marketing_spend, support_tickets) inside an in-browser SQLite WASM instance.',
       },
       {
         layer: 'Analytical Query Layer',
@@ -584,7 +584,7 @@ export const PROJECTS: readonly Project[] = [
     engineeringDecisions: [
       'Structured API calls behind typed service helpers to isolate prompt formatting and error handling from UI components.',
       'Kept session state deterministic and serializable so user configurations remain predictable across interactions.',
-      'Built as a zero-backend static deployment suitable for immediate browser testing via GitHub Pages.',
+      'Deployed the React frontend statically to GitHub Pages backed by a lightweight Express/OpenAI API service on Vercel.',
     ],
     verifiedCapabilities: [
       'OpenAI API integration with typed request/response handling',
