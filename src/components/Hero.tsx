@@ -2,8 +2,13 @@ import { ArrowUpRight, FileText, Github, GraduationCap, MapPin } from 'lucide-re
 import {
   FILTER_CATEGORIES,
   PROFILE,
+  PROJECTS,
+  getProjectById,
   type FilterCategory,
 } from '../data/portfolio';
+
+const workflowDemo = getProjectById(PROJECTS, 'flowforge-ai-studio')?.demoUrl;
+const analyticsDemo = getProjectById(PROJECTS, 'meridian-bi-platform')?.demoUrl;
 
 interface HeroProps {
   activeCategory: FilterCategory;
@@ -66,19 +71,21 @@ export function Hero({
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="https://tom-modelscope-demo.netlify.app/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
-            style={{
-              backgroundColor: 'var(--accent-emerald)',
-              color: '#06120E',
-            }}
-          >
-            <span>Try Lead Demo: 16 GB GPU Fit (ModelScope)</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          {workflowDemo && (
+            <a
+              href={workflowDemo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: 'var(--accent-emerald)',
+                color: '#06120E',
+              }}
+            >
+              <span>Try the FlowForge demo</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
 
           <a
             href={PROFILE.githubUrl}
@@ -110,6 +117,16 @@ export function Hero({
             <span>Capabilities &amp; Resume Overview</span>
           </button>
         </div>
+
+        {analyticsDemo && (
+          <p className="mt-4 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            For a reporting example,{' '}
+            <a href={analyticsDemo} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+              try Meridian BI
+            </a>{' '}
+            and run the example query in SQL Workbench.
+          </p>
+        )}
 
         <div
           className="mt-12 border-t pt-6"
