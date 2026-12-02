@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ExternalLink, Github, Printer, X } from 'lucide-react';
+import { ExternalLink, Github, Linkedin, Printer, X } from 'lucide-react';
 import { PROFILE, PROJECTS } from '../data/portfolio';
 
 interface ResumeModalProps {
@@ -127,6 +127,16 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               >
                 <Github className="h-3.5 w-3.5" />
                 <span>{PROFILE.githubUrl}</span>
+              </a>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 underline-offset-2 hover:underline"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <Linkedin className="h-3.5 w-3.5" />
+                <span>linkedin.com/in/tom-nunan-b44057154</span>
               </a>
             </div>
           </div>

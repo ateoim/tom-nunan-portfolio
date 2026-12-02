@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Github, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowUpRight, FileText, Github, GraduationCap, Linkedin, MapPin } from 'lucide-react';
 import { PROFILE, PROJECTS } from '../data/portfolio';
 
 interface EducationFooterProps {
@@ -128,6 +128,22 @@ export function EducationFooter({ onOpenResume }: EducationFooterProps) {
                   >
                     <Github className="h-3.5 w-3.5" />
                     <span>github.com/ateoim</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors"
+                    style={{
+                      borderColor: 'var(--border-strong)',
+                      backgroundColor: 'var(--bg-elevated)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <Linkedin className="h-3.5 w-3.5" style={{ color: 'var(--accent-cobalt)' }} />
+                    <span>LinkedIn</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
 

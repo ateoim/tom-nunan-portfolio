@@ -70,6 +70,7 @@ export interface ProfileInfo {
   educationNote: string;
   githubUrl: string;
   githubHandle: string;
+  linkedinUrl: string;
   focusAreas: string[];
   resumeSummary: string;
   coreCompetencies: {
@@ -97,6 +98,7 @@ export const PROFILE: ProfileInfo = {
   educationNote: 'Completed Bachelor of Information Technology coursework — Melbourne, Australia',
   githubUrl: 'https://github.com/ateoim',
   githubHandle: '@ateoim',
+  linkedinUrl: 'https://www.linkedin.com/in/tom-nunan-b44057154/',
   focusAreas: [
     'AI Systems & RAG',
     'Workflow Automation',
